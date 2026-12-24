@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315ae8">
+  <title>Edusync | Payment Records</title>
+  <link rel="icon" type="image/svg+xml" href="/static/edusync.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img class="brand-mark" src="/static/edusync.svg" alt=""><span>Edusync<small>Payment records</small></span></a>
+    <span class="local-tag"><i></i> Local workspace</span>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <div><p class="eyebrow">PAYMENT OPERATIONS</p><h1>Review and prepare records</h1><p class="sub">Import a workbook, correct the three managed fields, then approve the batch.</p></div>
+    </section>
+    <section class="stats" aria-label="Dashboard summary">
+      <article class="stat"><span>Payment records</span><strong id="total-records">—</strong><small>Across all local batches</small></article>
+      <article class="stat"><span>Total amount</span><strong id="total-amount">—</strong><small>Summed from Amount column</small></article>
+      <article class="stat"><span>Pending batches</span><strong id="pending-count">—</strong><small>Awaiting review</small></article>
+      <article class="stat"><span>Approved batches</span><strong id="approved-count">—</strong><small>Not yet submitted</small></article>
+    </section>
+    <div class="columns">
+      <section class="card upload-card">
+        <div class="section-heading"><div><p class="eyebrow">START A BATCH</p><h2>Upload original workbook</h2></div><span class="step">01</span></div>
+        <p class="muted">Accepted: .xlsx or .xlsm. Processes every worksheet with supported payment headers and leaves other worksheets unchanged. Supports the required columns and Year / DUES / SPECIAL REMARKS header variants; the original upload is preserved.</p>
+        <form id="upload-form">
+          <label class="dropzone" for="workbook"><span class="upload-icon">↑</span><strong id="file-label">Choose an Excel file</strong><small>Original file is retained unchanged</small></label>
+          <input id="workbook" type="file" accept=".xlsx,.xlsm" required>
+          <button class="button primary full" type="submit">Process workbook <span>→</span></button>
+        </form>
+        <p class="notice"><b>Processing rules</b><br>Blank ReceiptDate cells inherit the preceding date. Blank Remarks inherit the prior nonblank remark only within the same date. Blank AdmissionNo and ModeOfPayment cells inherit the most recent value above until another value appears; review each student and payment association before approval. Both fields remain editable. The download keeps every payment on its own worksheet row. The processed download preserves the uploaded workbook layout and formats ReceiptDate as dd mmm yyyy.</p>
+        <p id="upload-message" class="message" role="status"></p>
+      </section>
+      <section class="card overview-card">
+        <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Payment breakdown</h2></div><span class="step">02</span></div>
+        <p class="muted">Shows only the workbook uploaded in this page session. Refreshing the page clears these totals.</p>
+        <div class="breakdown-grid"><div><h3>By payment mode</h3><div id="mode-breakdown" class="breakdown-list"></div></div><div><h3>By receipt date</h3><div id="date-breakdown" class="breakdown-list"></div></div><div><h3>By AdmissionNo</h3><div id="admission-breakdown" class="breakdown-list"></div></div></div>
+      </section>
+    </div>
+    <section id="review-section" class="card review-card hidden">
+      <div class="section-heading review-heading"><div><p class="eyebrow">BATCH REVIEW</p><h2 id="batch-title">Payment records</h2><p class="muted" id="batch-meta"></p></div><div class="review-actions"><button id="fill-admission-button" class="button secondary" type="button">Fill blank AdmissionNo from above</button><button id="download-button" class="button secondary" type="button">Download processed file</button><button id="approve-button" class="button primary" type="button">Approve records <span>→</span></button></div></div>
+      <div id="review-alert" class="alert hidden" role="status"></div>
+      <div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+      <div class="table-foot"><span id="record-count"></span><span>Editable fields: AdmissionNo · ReceiptDate · ModeOfPayment</span></div>
+    </section>
+    <section class="api-note"><div class="api-symbol">i</div><div><strong>Company API connection is not configured</strong><p>Submission is intentionally disabled until the company’s official API documentation and credentials are provided by IT. Approval here does not send data externally.</p></div><span class="status-pill">OFFLINE</span></section>
+    <footer>Payment Records Automation <span>•</span> Data remains in this local workspace</footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
